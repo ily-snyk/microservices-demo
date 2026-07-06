@@ -43,6 +43,8 @@ spec:
           fi
         name: frontend-check
         image: busybox:latest
+        securityContext:
+         allowPrivilegeEscalation: false
         env:
         - name: FRONTEND_ADDR
           value: "frontend:80"
