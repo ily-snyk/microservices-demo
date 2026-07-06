@@ -14,8 +14,15 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+import os
 import random
 from locust import HttpUser, TaskSet, between
+
+# Payment details used by the load generator's checkout flow. These are
+# optional overrides; when unset they fall back to the standard Visa test
+# card so the load generator still runs with no configuration.
+CREDIT_CARD_NUMBER = os.environ.get('CREDIT_CARD_NUMBER', '4111-1111-1111-1111')
+CREDIT_CARD_CVV = os.environ.get('CREDIT_CARD_CVV', '000')
 
 products = [
     '0PUK6V6EV0',
@@ -58,10 +65,10 @@ def checkout(l):
         'city': 'Mountain View',
         'state': 'CA',
         'country': 'United States',
-        'credit_card_number': '4432-8015-6152-0454',
+        'credit_card_number': CREDIT_CARD_NUMBER,
         'credit_card_expiration_month': '1',
         'credit_card_expiration_year': '2039',
-        'credit_card_cvv': '672',
+        'credit_card_cvv': CREDIT_CARD_CVV,
     })
 
 class UserBehavior(TaskSet):
